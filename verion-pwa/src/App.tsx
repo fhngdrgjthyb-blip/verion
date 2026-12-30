@@ -31,7 +31,12 @@ export default function App() {
 
   async function addHabit() {
     if (!name.trim()) return
-    await db.habits.add({ name: name.trim(), createdAt: new Date().toISOString() })
+    await db.habits.add({
+      name: name.trim(),
+      category: 'General',
+      icon: 'target',
+      createdAt: new Date().toISOString()
+    })
     setName('')
     refresh()
   }
