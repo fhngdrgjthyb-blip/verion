@@ -1,26 +1,32 @@
-# verion
-VÉRION
+# VÉRION Alpha 0.1 — starter source
 
-Personal Development System
+This is the first runnable foundation: Dashboard, Habits, four themes, local SQLite storage, and tab navigation.
 
-Your progress. Your system.
+## Create the Expo project
 
-VÉRION is a modern personal development application designed to help users build consistent habits, track goals, and understand their progress.
+```bash
+npx create-expo-app@latest verion --template tabs
+cd verion
+npm install expo-sqlite @react-native-async-storage/async-storage
+```
 
-Core Features
+Copy the `app/` and `src/` folders from this package into the project, replacing the template files when prompted.
 
-- Habit Tracking
-- Personal Dashboard
-- Calendar
-- Goal Tracking
-- Customizable Themes
+Then start:
 
-Technology
+```bash
+npx expo start
+```
 
-- React Native
-- Expo
-- TypeScript
-- Supabase
-- SQLite
+Open the project in Expo Go on Android by scanning the QR code, or use the development workflow available in your environment.
 
-Status: Alpha 0.1 — Initial Development.
+## Included
+- Dashboard with habit summary
+- Add, complete, and delete habits
+- SQLite persistence on the device
+- Cappuccino, Black, Dark, and White themes
+- Theme preference persistence with AsyncStorage
+
+## Notes
+- This is an early Alpha. It intentionally does not include Supabase authentication or cloud sync yet.
+- Do not put a Supabase `service_role` key in the mobile app. When we connect Supabase, the app will use a publishable/anon key with Row Level Security (RLS).
