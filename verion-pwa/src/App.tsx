@@ -85,6 +85,19 @@ export default function App() {
   const [range, setRange] = useState<7 | 30>(7)
 
   async function refresh() {
+    const defaults = [
+      { name: 'Health', icon: 'heart', color: '#A6A982' },
+      { name: 'Learning', icon: 'book-open', color: '#B69A78' },
+      { name: 'Productivity', icon: 'target', color: '#8C9DAD' },
+      { name: 'Personal', icon: 'user', color: '#B69A9A' },
+      { name: 'General', icon: 'layers', color: '#999999' },
+    ]
+
+    for (const category of defaults) {
+      const existing = await db.categories.where('name').equals(category.name).first()
+      if (!existing) await db.categories.add(category)
+    }
+
     const [h, g, c, cats] = await Promise.all([
       db.habits.toArray(),
       db.goals.toArray(),
