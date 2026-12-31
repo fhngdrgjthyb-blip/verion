@@ -67,6 +67,7 @@ export default function App() {
   const [habits, setHabits] = useState<Habit[]>([])
   const [goals, setGoals] = useState<Goal[]>([])
   const [categories, setCategories] = useState<Category[]>([])
+  const [selectedCategory, setSelectedCategory] = useState('All');
   const [records, setRecords] = useState<Completion[]>([])
   const [date, setDate] = useState(localDate())
   const [name, setName] = useState('')
@@ -114,6 +115,17 @@ export default function App() {
   const todayCompleted = records.filter(x => x.date === today).length
   const progress = habits.length ? Math.round(todayCompleted / habits.length * 100) : 0
   const goalsDone = goals.filter(g => g.done).length
+
+  const habitCategories = Array.from(new Set([
+    'General',
+    ...categories.map(c => c.name),
+    ...habits.map(h => h.category),
+  ]))
+
+  const filteredHabits = selectedCategory === 'All'
+    ? habits
+    : habits.filter(h => h.category === selectedCategory)
+
 
   async function addHabit() {
     if (!name.trim()) return
@@ -275,7 +287,25 @@ export default function App() {
             <div className="panel-title"><div><h2>Your habits</h2><p className="muted">Track what you do every day</p></div><span className="count">{habits.length} TOTAL</span></div>
             <div className="add-row"><input value={name} onChange={e => setName(e.target.value)} onKeyDown={e => e.key === 'Enter' && void addHabit()} placeholder="Enter a new habit..." /><button className="primary" onClick={() => void addHabit()}><Plus size={17}/> Add</button></div>
             <div className="field-row"><label>Category</label><select value={category} onChange={e => setCategory(e.target.value)}>{categories.map(c => <option key={c.id} value={c.name}>{c.name}</option>)}</select><label>Icon</label><select value={habitIcon} onChange={e => setHabitIcon(e.target.value)}>{ICONS.map(i => <option key={i.name} value={i.name}>{i.label}</option>)}</select></div>
-            {habits.length === 0 ? <p className="empty">Your habit list is empty. Create your first one above.</p> : habits.map(h => {
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', margin: '16px 0' }}>
+    {['All', ...habitCategories].map(cat => (
+      <button
+        key={cat}
+        type="button"
+        aria-pressed={selectedCategory === cat}
+        onClick={() => setSelectedCategory(cat)}
+        style={{
+          padding: '8px 14px',
+          borderRadius: '20px',
+          border: '1px solid var(--accent)',
+          background: selectedCategory === cat ? 'var(--accent)' : 'transparent',
+          color: selectedCategory === cat ? '#211a14' : 'inherit',
+          cursor: 'pointer'
+        }}
+      >{cat}</button>
+    ))}
+  </div>
+  {filteredHabits.length === 0 ? <p className="empty">{selectedCategory === 'All' ? 'Your habit list is empty. Create your first one above.' : 'No habits in this category yet.'}</p> : filteredHabits.map(h => {
               const done = completed.includes(h.id!)
               const Icon = ICONS.find(i => i.name === h.icon)?.icon || Target
               return <div className="habit-row" key={h.id}><button className={done ? 'check checked' : 'check'} onClick={() => void toggleHabit(h.id!)}>{done && '✓'}</button><Icon size={17}/><span className={done ? 'done-text' : ''}>{h.name}</span><span className="muted category-tag">{h.category}</span><button className="delete" onClick={() => void deleteHabit(h.id!)}><Trash2 size={16}/></button></div>
